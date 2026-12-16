@@ -1,0 +1,12 @@
+{
+  "Name": "Delivery Farmer - Quest Fails",
+  "Author": "76eren",
+  "Version": "1.0.0",
+  "Description": "Letters sent after failed Delivery Farmer quests.",
+  "UniqueID": "eren76.DeliveryFarmer.QuestFails",
+  "MinimumApiVersion": "4.1.10",
+  "ContentPackFor": {
+    "UniqueID": "DIGUS.MailFrameworkMod",
+    "MinimumVersion": "1.20.0"
+  }
+}

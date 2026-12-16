@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GamePath Condition="'$(GamePath)' == ''">C:\games2\StardewValleyModdingCopy</GamePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.4.0" />
+    <ContentPacks Include="$(MSBuildProjectDirectory)\..\ContentPacks\Generic"
+                  FolderName="[MFM] DeliveryFarmer Generic" Version="1.0.0" />
+    <ContentPacks Include="$(MSBuildProjectDirectory)\..\ContentPacks\QuestStarts"
+                  FolderName="[MFM] DeliveryFarmer Quest Starts" Version="1.0.0" />
+    <ContentPacks Include="$(MSBuildProjectDirectory)\..\ContentPacks\QuestFails"
+                  FolderName="[MFM] DeliveryFarmer Quest Fails" Version="1.0.0" />
+  </ItemGroup>
+</Project>

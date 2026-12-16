@@ -1,0 +1,12 @@
+{
+  "Name": "Delivery Farmer - Generic Mail",
+  "Author": "76eren",
+  "Version": "1.0.0",
+  "Description": "Regular letters for Delivery Farmer.",
+  "UniqueID": "eren76.DeliveryFarmer.GenericMail",
+  "MinimumApiVersion": "4.1.10",
+  "ContentPackFor": {
+    "UniqueID": "DIGUS.MailFrameworkMod",
+    "MinimumVersion": "1.20.0"
+  }
+}

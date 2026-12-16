@@ -1,0 +1,12 @@
+[
+  {
+    "Id": "eren76.DeliveryFarmer.FirstDelivery",
+    "Title": "A delivery for Haley",
+    "Text": "Hi @,^^I heard from Mayor Lewis that you now have a delivery service.^I lied I was part of the idea, but just to make sure you understand this shall be your first request. ^^Haley",
+    "Repeatable": false,
+    "Date": "2 spring Y1",
+    "Days": [2],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "Name": "Delivery Farmer",
+  "Author": "76eren",
+  "Version": "1.0.0",
+  "Description": "Timed delivery quests sent to the farmer by mail.",
+  "UniqueID": "eren76.DeliveryFarmer",
+  "EntryDll": "deliveryfarmer.dll",
+  "MinimumApiVersion": "4.1.10"
+}
