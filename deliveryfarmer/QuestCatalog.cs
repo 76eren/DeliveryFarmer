@@ -1,5 +1,7 @@
 namespace DeliveryFarmer;
 
+using DeliveryFarmer.Quests;
+
 internal static class QuestCatalog
 {
     internal static readonly QuestDefinition[] All =
@@ -18,32 +20,3 @@ internal static class QuestCatalog
         )
     };
 }
-
-internal sealed record QuestDefinition(
-    string Id,
-    string Title,
-    string Description,
-    string Objective,
-    QuestGoal Goal,
-    QuestStart Start,
-    QuestDeadline? Deadline = null
-);
-
-internal sealed record QuestDeadline(
-    OnDate LastDay,
-    Action<QuestDefinition> OnMissed,
-    bool LockOutAfterMissed = false
-);
-
-// A quest can be completed in multiple different ways, thus the different QuestGoals
-internal abstract record QuestGoal;
-internal sealed record TalkToNpc(string NpcName) : QuestGoal;
-internal sealed record DeliverItem(string NpcName, string ItemId, int Count, string Reaction) : QuestGoal;
-
-// A quest can be started in multiple different ways, thus the different QuestStarts
-internal abstract record QuestStart;
-internal sealed record OnDate(int Year, string Season, int Day) : QuestStart;
-internal sealed record AfterMailRead(
-    string MailId,
-    bool StartNextDayIfUnread = true
-) : QuestStart;

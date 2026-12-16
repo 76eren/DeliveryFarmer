@@ -1,6 +1,7 @@
-using StardewModdingAPI;
-
 namespace DeliveryFarmer;
+
+using DeliveryFarmer.Quests;
+using StardewModdingAPI;
 
 public sealed class ModEntry : Mod
 {

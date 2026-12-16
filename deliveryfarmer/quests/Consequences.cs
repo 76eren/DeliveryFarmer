@@ -1,6 +1,6 @@
-using StardewValley;
+namespace DeliveryFarmer.Quests;
 
-namespace DeliveryFarmer;
+using StardewValley;
 
 internal static class Consequences
 {

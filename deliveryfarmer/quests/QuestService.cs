@@ -3,6 +3,8 @@ This file allows me to cleanly add quests and bind mail logic to it without repe
 So now I can have a direct overview of ALL mails and quests and triggers etc without having to worry about implementing logic per item.
 */
 
+namespace DeliveryFarmer.Quests;
+
 using System.Collections;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
@@ -10,7 +12,6 @@ using StardewValley;
 using StardewValley.Menus;
 using StardewValley.Quests;
 
-namespace DeliveryFarmer;
 
 internal sealed class QuestService
 {
