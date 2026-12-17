@@ -7,6 +7,10 @@ public sealed class ModEntry : Mod
 {
     public override void Entry(IModHelper helper)
     {
-        new QuestService(helper, ModManifest, Monitor).Register();
+        QuestIndex index = new QuestIndex(QuestCatalog.All);
+        QuestAssetEditor assets = new QuestAssetEditor(index, helper.Reflection, Monitor);
+        QuestLifecycle lifecycle = new QuestLifecycle(index, Monitor);
+        QuestService service = new QuestService(ModManifest.UniqueID, lifecycle, assets);
+        service.Register(helper.Events);
     }
 }

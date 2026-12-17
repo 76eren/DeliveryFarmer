@@ -1,8 +1,19 @@
 [
   {
+    "Id": "eren76.DeliveryFarmer.HaleyIntroduction",
+    "Title": "Say bye to your old life!",
+    "Text": "Hey... Farmer^^Sorry I forgot your name, luckily that isn't very important. I am Haley, and I heard from the mayor that you are going to be a delivery person! Sorry I lied I came up with the idea. Anyhow Come meet me first! TODAY^^Haley",
+    "Repeatable": false,
+    "Date": "1 spring Y1",
+    "Days": [1],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+
+  {
     "Id": "eren76.DeliveryFarmer.FirstDelivery",
     "Title": "A delivery for Haley",
-    "Text": "Hi @,^^I heard from Mayor Lewis that you now have a delivery service.^I lied I was part of the idea, but just to make sure you understand this shall be your first request. ^^Haley",
+    "Text": "Hi @,^^Time for your first delivery! I very much require a Daffodil, make sure I get one!^^Haley",
     "Repeatable": false,
     "Date": "2 spring Y1",
     "Days": [2],

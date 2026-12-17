@@ -1,0 +1,12 @@
+{
+  "Format": "2.9.0",
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Haley",
+      "Entries": {
+        "Introduction": "Hey Farmer!$0#$b#Did Mayor Lewis tell you about the delivery service already? That was my idea.$0#$b#I've already got tons of ideas... $h#$b#We are going to break you...$h#$b#I mean just slightly challenge you... of course#$b#I will be sending you a request soon, so make sure you are ready for it!$0#$b#Also I have told the others about your services as well.$h"
+      }
+    }
+  ]
+}

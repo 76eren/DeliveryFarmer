@@ -8,6 +8,8 @@
 
   <ItemGroup>
     <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.4.0" />
+    <ContentPacks Include="$(MSBuildProjectDirectory)\..\ContentPacks\Dialogue"
+                  FolderName="[CP] DeliveryFarmer Dialogue" Version="1.0.0" />
     <ContentPacks Include="$(MSBuildProjectDirectory)\..\ContentPacks\Generic"
                   FolderName="[MFM] DeliveryFarmer Generic" Version="1.0.0" />
     <ContentPacks Include="$(MSBuildProjectDirectory)\..\ContentPacks\QuestStarts"
