@@ -23,11 +23,20 @@ internal sealed record RemoveQuest() : QuestConsequence;
 internal sealed record SendMail(string MailId) : QuestConsequence;
 internal sealed record LockOutOfSave() : QuestConsequence;
 
+internal abstract record QuestReward;
+internal sealed record GetMoney(int Amount) : QuestReward;
+internal sealed record GetItem(string ItemId, int Amount) : QuestReward;
 
 // A quest can be completed in multiple ways, thus the different QuestGoals
-internal abstract record QuestGoal;
-internal sealed record TalkToNpc(string NpcName) : QuestGoal;
-internal sealed record DeliverItem(string NpcName, string ItemId, int Count, string Reaction) : QuestGoal;
+internal abstract record QuestGoal(QuestReward[] Rewards);
+internal sealed record TalkToNpc(string NpcName, params QuestReward[] Rewards) : QuestGoal(Rewards);
+internal sealed record DeliverItem(
+    string NpcName,
+    string ItemId,
+    int Count,
+    string Reaction,
+    params QuestReward[] Rewards
+) : QuestGoal(Rewards);
 
 
 // A quest can be started in multiple ways, thus the different QuestStarts

@@ -92,6 +92,27 @@ internal sealed class QuestLifecycle
         }
     }
 
+    internal void CompleteQuest(QuestJournal journal, string questId)
+    {
+        if (!index.ById.TryGetValue(questId, out QuestDefinition? quest)
+            || quest.Goal.Rewards.Length == 0 || !journal.HasStarted(quest) || journal.HasFailed(quest))
+        {
+            return;
+        }
+
+        foreach (QuestReward reward in quest.Goal.Rewards)
+        {
+            try
+            {
+                Rewards.Execute(journal, reward);
+            }
+            catch (Exception ex)
+            {
+                monitor.Log($"Could not grant {reward} for {quest.Id}. {ex}", LogLevel.Error);
+            }
+        }
+    }
+
     internal void EndDay(QuestJournal journal, int today)
     {
         foreach (QuestDefinition quest in index.ByDeadline[today])

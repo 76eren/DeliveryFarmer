@@ -25,6 +25,7 @@ internal sealed class QuestService
 
     internal void Register(IModEvents events)
     {
+        QuestCompletePatch.Apply(modId, OnQuestCompleted); // For rewards for completed quests I am actually using harmony instead because I am lazy.
         events.Content.AssetRequested += assets.OnAssetRequested;
         events.GameLoop.DayStarted += OnDayStarted;
         events.GameLoop.DayEnding += OnDayEnding;
@@ -62,6 +63,14 @@ internal sealed class QuestService
         if (journals.Value is QuestJournal journal)
         {
             lifecycle.ReceiveMail(journal, mailId, Game1.Date.TotalDays);
+        }
+    }
+
+    private void OnQuestCompleted(string questId)
+    {
+        if (journals.Value is QuestJournal journal)
+        {
+            lifecycle.CompleteQuest(journal, questId);
         }
     }
 

@@ -22,16 +22,16 @@ internal static class QuestCatalog
             )
         ),
 
-        // Receive on spring 2nd, must deliver by 4th
         new(
             Id: "eren76.DeliveryFarmer.BringHaleyDaffodil",
             Title: "A daffodil for Haley",
             Description: "Haley needs a daffodil.",
             Objective: "Bring one daffodil to Haley.",
-            Goal: new DeliverItem(NpcName: "Haley", ItemId: "18", Count: 1, Reaction: "Thanks for the delivery!"),
+            Goal: new DeliverItem(NpcName: "Haley", ItemId: "18", Count: 1, Reaction: "Thanks for the delivery!",
+            Rewards: new QuestReward[]{new GetMoney(Amount: 100), new GetItem(ItemId: "388", Amount: 5)}),
             Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.FirstDelivery"),
             Deadline: new QuestDeadline(
-                LastDay: new OnDate(Year: 1, Season: "spring", Day: 4),
+                LastDay: new OnDate(Year: 1, Season: "spring", Day: 3),
                 Consequences: new QuestConsequence[]
                 {
                     new RemoveQuest(),

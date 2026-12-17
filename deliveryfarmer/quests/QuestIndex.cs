@@ -6,15 +6,16 @@ using StardewValley;
 internal sealed class QuestIndex
 {
     internal IReadOnlyList<QuestDefinition> All { get; }
+    internal IReadOnlyDictionary<string, QuestDefinition> ById { get; }
     internal ILookup<string, QuestDefinition> ByMail { get; }
     internal ILookup<string, QuestDefinition> BySpeaker { get; }
     internal ILookup<int, QuestDefinition> ByDeadline { get; }
-
     private readonly Dictionary<string, int> deadlineDays;
 
     internal QuestIndex(IReadOnlyList<QuestDefinition> quests)
     {
         this.All = quests;
+        this.ById = quests.ToDictionary(quest => quest.Id);
         this.ByMail = quests.Where(quest => quest.Start is AfterMailRead)
             .ToLookup(quest => ((AfterMailRead)quest.Start).MailId);
         this.BySpeaker = quests.Where(quest => quest.Goal is TalkToNpc)
