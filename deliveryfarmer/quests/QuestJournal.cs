@@ -10,10 +10,25 @@ internal sealed class QuestJournal
 
     private string StartedKey(QuestDefinition quest) => $"{modId}/QuestStarted/{quest.Id}";
     private string FailedKey(QuestDefinition quest) => $"{modId}/QuestFailed/{quest.Id}";
+    private string LockoutKey => $"{modId}/LockedOut";
 
     internal bool HasStarted(QuestDefinition quest) => Player.modData.ContainsKey(this.StartedKey(quest));
     internal bool HasFailed(QuestDefinition quest) => Player.modData.ContainsKey(this.FailedKey(quest));
-    internal void MarkFailed(QuestDefinition quest) => Player.modData[this.FailedKey(quest)] = "true";
+    internal bool IsLockedOut => Player.modData.ContainsKey(this.LockoutKey);
+    internal void MarkLockedOut() => Player.modData[this.LockoutKey] = "true";
+    internal void ScheduleMail(string mailId) => Player.mailReceived.Add($"{modId}.Schedule.{mailId}");
+
+    internal void MarkFailed(QuestDefinition quest)
+    {
+        Player.modData[this.FailedKey(quest)] = "true";
+
+        // Only RemoveQuest takes the entry out of the journal.
+        // TODO: I am not sure if defualt behavior should be to remove the quest from the journal if failed regardless. 
+        if (Find(quest) is Quest entry)
+        {
+            entry.questDescription = quest.Description;
+        }
+    }
 
     internal QuestJournal(Farmer player, string modId)
     {
@@ -82,7 +97,12 @@ internal sealed class QuestJournal
             : $"{daysRemaining} days left.";
         string description = $"{definition.Description}\n\n{countdown}";
 
-        // The first read initializes Stardew's lazy description before we replace it.
+        if (definition.Deadline?.Consequences.Any(consequence => consequence is LockOutOfSave) == true)
+        {
+            description += "\nFailing this quest will get you evicted from the farm.";
+        }
+
+        // The first read initializes Stardew's lazy description before we replace it, very annoying that I have to do this now...
         if (activeQuest.questDescription != description)
         {
             activeQuest.questDescription = description;

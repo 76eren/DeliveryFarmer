@@ -15,35 +15,23 @@ internal sealed class QuestLifecycle
     }
 
     // Return false when a missed deadline sends the player back to the title screen.
-    internal bool TryStartDay(QuestJournal journal, WorldDate today, bool firstDayAfterLoad)
+    internal bool TryStartDay(QuestJournal journal, WorldDate today)
     {
+        if (journal.IsLockedOut)
+        {
+            Game1.ExitToTitle(null);
+            return false;
+        }
+
         foreach (QuestDefinition quest in index.All)
         {
             int? daysLeft = index.DaysRemaining(quest, today.TotalDays);
-            // Reconcile older deadlines on load. During play only yesterday's can have just expired.
-            if (!firstDayAfterLoad && daysLeft < 0)
-            {
-                continue;
-            }
-
-            bool started = journal.HasStarted(quest);
-            if (quest.Start is AfterMailRead && (daysLeft < 1 || (firstDayAfterLoad && started)))
-            {
-                journal.SuppressMailAttachment(quest);
-            }
-
             if (daysLeft < 1)
             {
-                bool failed = started && ApplyMissedDeadline(journal, quest);
-                if (failed && quest.Deadline?.LockOutAfterMissed == true)
-                {
-                    Consequences.LockOutOfSave();
-                    return false;
-                }
                 continue;
             }
 
-            if (started)
+            if (journal.HasStarted(quest))
             {
                 if (daysLeft is int remaining)
                 {
@@ -112,24 +100,26 @@ internal sealed class QuestLifecycle
             {
                 ApplyMissedDeadline(journal, quest);
             }
+            else if (quest.Start is AfterMailRead)
+            {
+                // Prevent an unread letter from starting an expired quest.
+                journal.SuppressMailAttachment(quest);
+            }
         }
     }
 
-    private static bool ApplyMissedDeadline(QuestJournal journal, QuestDefinition quest)
+    private static void ApplyMissedDeadline(QuestJournal journal, QuestDefinition quest)
     {
-        // A prior failure can still require lockout after the quest has left the journal.
-        if (journal.HasFailed(quest))
+        if (quest.Deadline is null || journal.HasFailed(quest) || !journal.IsActive(quest))
         {
-            return true;
+            return;
         }
 
-        if (quest.Deadline is null || !journal.IsActive(quest))
+        foreach (QuestConsequence consequence in quest.Deadline.Consequences)
         {
-            return false;
+            Consequences.Execute(journal, quest, consequence);
         }
 
-        quest.Deadline.OnMissed(quest);
         journal.MarkFailed(quest);
-        return true;
     }
 }

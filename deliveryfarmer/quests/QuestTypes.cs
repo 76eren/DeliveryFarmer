@@ -11,12 +11,18 @@ internal sealed record QuestDefinition(
     QuestDeadline? Deadline = null
 );
 
-// A quest may have a deadline, but doesn't need to
+// A deadline can have zero or more consequences, executed in declaration order.
 internal sealed record QuestDeadline(
     OnDate LastDay,
-    Action<QuestDefinition> OnMissed, // There can be multiple concequences for missing a quest
-    bool LockOutAfterMissed = false
+    params QuestConsequence[] Consequences
 );
+
+internal abstract record QuestConsequence;
+internal sealed record Fine(int Amount) : QuestConsequence;
+internal sealed record RemoveQuest() : QuestConsequence;
+internal sealed record SendMail(string MailId) : QuestConsequence;
+internal sealed record LockOutOfSave() : QuestConsequence;
+
 
 // A quest can be completed in multiple ways, thus the different QuestGoals
 internal abstract record QuestGoal;

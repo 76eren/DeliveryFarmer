@@ -15,7 +15,10 @@ internal static class QuestCatalog
             Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.HaleyIntroduction"),
             Deadline: new QuestDeadline(
                 LastDay: new OnDate(Year: 1, Season: "spring", Day: 1),
-                OnMissed: quest => Consequences.LockOutOfSave() // Failing to meet Haley d1 will actually meet you out of your save file. I have also updated her introduction.
+                Consequences: new QuestConsequence[]
+                {
+                    new LockOutOfSave()
+                }
             )
         ),
 
@@ -23,13 +26,17 @@ internal static class QuestCatalog
         new(
             Id: "eren76.DeliveryFarmer.BringHaleyDaffodil",
             Title: "A daffodil for Haley",
-            Description: "Haley needs a daffodil delivered within two days.",
+            Description: "Haley needs a daffodil.",
             Objective: "Bring one daffodil to Haley.",
             Goal: new DeliverItem(NpcName: "Haley", ItemId: "18", Count: 1, Reaction: "Thanks for the delivery!"),
             Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.FirstDelivery"),
             Deadline: new QuestDeadline(
                 LastDay: new OnDate(Year: 1, Season: "spring", Day: 4),
-                OnMissed: quest => Consequences.RemoveQuestAndFine(quest, 100)
+                Consequences: new QuestConsequence[]
+                {
+                    new RemoveQuest(),
+                    new Fine(100)
+                }
             )
         )
     };

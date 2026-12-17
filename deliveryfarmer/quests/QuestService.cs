@@ -12,12 +12,15 @@ internal sealed class QuestService
     private readonly string modId;
     private readonly QuestLifecycle lifecycle;
     private readonly QuestAssetEditor assets;
+    private readonly IMonitor monitor;
 
-    internal QuestService(string modId, QuestLifecycle lifecycle, QuestAssetEditor assets)
+
+    internal QuestService(string modId, QuestLifecycle lifecycle, QuestAssetEditor assets, IMonitor monitor)
     {
         this.modId = modId;
         this.lifecycle = lifecycle;
         this.assets = assets;
+        this.monitor = monitor;
     }
 
     internal void Register(IModEvents events)
@@ -32,14 +35,13 @@ internal sealed class QuestService
     [EventPriority(EventPriority.Low)]
     private void OnDayStarted(object? sender, DayStartedEventArgs e)
     {
-        bool firstDayAfterLoad = journals.Value is null;
         QuestJournal journal = journals.Value ?? new QuestJournal(Game1.player, modId);
-        if (!lifecycle.TryStartDay(journal, Game1.Date, firstDayAfterLoad))
+        if (!lifecycle.TryStartDay(journal, Game1.Date))
         {
             return;
         }
 
-        if (firstDayAfterLoad)
+        if (journals.Value is null)
         {
             journals.Value = journal;
             journal.Player.mailReceived.OnValueAdded += OnMailReceived;
@@ -73,10 +75,24 @@ internal sealed class QuestService
 
     private void OnMenuChanged(object? sender, MenuChangedEventArgs e)
     {
-        if (Context.IsWorldReady && journals.Value is QuestJournal journal
-            && e.NewMenu is DialogueBox dialogue && dialogue.characterDialogue?.speaker?.Name is string name)
+        if (!Context.IsWorldReady || this.journals.Value is null)
         {
-            lifecycle.TalkTo(journal, name);
+            return;
+        }
+
+        if (e.NewMenu is not DialogueBox dialogue)
+        {
+            return;
+        }
+
+        if (dialogue.characterDialogue?.speaker?.Name is string name)
+        {
+            this.lifecycle.TalkTo(this.journals.Value, name);
+        }
+
+        // TODO: this needs to get implemented still
+        if (dialogue.isQuestion && Game1.currentLocation?.lastQuestionKey == "Sleep")
+        {
         }
     }
 }

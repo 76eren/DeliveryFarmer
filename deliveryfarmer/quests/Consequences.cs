@@ -1,40 +1,34 @@
 namespace DeliveryFarmer.Quests;
 
-using StardewValley;
-
 internal static class Consequences
 {
-    internal static void RemoveQuestAndFine(QuestDefinition quest, int amount, string? failedQuestMailId = null)
+    internal static void Execute(QuestJournal journal, QuestDefinition quest, QuestConsequence consequence)
     {
-        RemoveQuest(quest.Id);
-        RemoveMoney(amount);
-
-        if (failedQuestMailId is not null)
+        switch (consequence)
         {
-            ScheduleMailForFailedQuest(failedQuestMailId);
+            case Fine fine:
+                if (fine.Amount < 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(fine.Amount));
+                }
+                journal.Player.Money = Math.Max(0, journal.Player.Money - fine.Amount);
+                break;
+
+            case RemoveQuest:
+                journal.Player.removeQuest(quest.Id);
+                break;
+
+            case SendMail mail:
+                journal.ScheduleMail(mail.MailId);
+                break;
+
+            case LockOutOfSave:
+                // Let the day finish saving before returning to the title screen.
+                journal.MarkLockedOut();
+                break;
+
+            default:
+                throw new NotSupportedException($"Unsupported consequence for {quest.Id}: {consequence}");
         }
-    }
-
-    internal static void RemoveQuest(string questId)
-    {
-        Game1.player.removeQuest(questId);
-    }
-
-    internal static void RemoveMoney(int amount)
-    {
-        if (amount < 0)
-            throw new ArgumentOutOfRangeException(nameof(amount));
-
-        Game1.player.Money = Math.Max(0, Game1.player.Money - amount);
-    }
-
-    internal static void ScheduleMailForFailedQuest(string mailId)
-    {
-        Game1.player.mailReceived.Add($"eren76.DeliveryFarmer.Schedule.{mailId}");
-    }
-
-    internal static void LockOutOfSave()
-    {
-        Game1.ExitToTitle(null);
     }
 }
