@@ -26,8 +26,10 @@ internal sealed class QuestIndex
         this.ByDeadline = timed.ToLookup(quest => deadlineDays[quest.Id]);
     }
 
-    internal int? DaysRemaining(QuestDefinition quest, int today) =>
-        this.deadlineDays.TryGetValue(quest.Id, out int dueDay) ? dueDay - today + 1 : null;
+    internal int? DaysRemaining(QuestDefinition quest, int today)
+    {
+        return this.deadlineDays.TryGetValue(quest.Id, out int dueDay) ? dueDay - today + 1 : null;
+    }
 
     private static int DayNumber(OnDate date) =>
         new WorldDate(date.Year, date.Season, date.Day).TotalDays;

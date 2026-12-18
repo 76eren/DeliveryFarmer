@@ -25,29 +25,17 @@ internal sealed class QuestLifecycle
 
         foreach (QuestDefinition quest in index.All)
         {
-            int? daysLeft = index.DaysRemaining(quest, today.TotalDays);
-            if (daysLeft < 1)
+            if (CanStart(journal, quest, today.TotalDays) && IsReady(journal, quest, today))
             {
-                continue;
-            }
-
-            if (journal.HasStarted(quest))
-            {
-                if (daysLeft is int remaining)
-                {
-                    journal.RefreshCountdown(quest, remaining);
-                }
-                continue;
-            }
-
-            if (IsReady(journal, quest, today))
-            {
-                StartQuest(journal, quest, daysLeft);
+                StartQuest(journal, quest);
             }
         }
 
         return true;
     }
+
+    private bool CanStart(QuestJournal journal, QuestDefinition quest, int today) =>
+        !journal.HasStarted(quest) && !journal.HasFailed(quest) && index.DaysRemaining(quest, today) is null or > 0;
 
     private static bool IsReady(QuestJournal journal, QuestDefinition quest, WorldDate today) => quest.Start switch
     {
@@ -60,21 +48,16 @@ internal sealed class QuestLifecycle
     {
         foreach (QuestDefinition quest in index.ByMail[mailId])
         {
-            if (!journal.HasStarted(quest))
+            if (CanStart(journal, quest, today))
             {
-                StartQuest(journal, quest, index.DaysRemaining(quest, today));
+                StartQuest(journal, quest);
             }
         }
     }
 
-    private void StartQuest(QuestJournal journal, QuestDefinition quest, int? daysLeft)
+    private void StartQuest(QuestJournal journal, QuestDefinition quest)
     {
-        if (daysLeft < 1 || journal.HasFailed(quest))
-        {
-            return;
-        }
-
-        if (journal.TryAddOrTrack(quest, daysLeft))
+        if (journal.TryAddOrTrack(quest))
         {
             monitor.Log($"Started quest {quest.Id}.", LogLevel.Debug);
         }
@@ -82,6 +65,26 @@ internal sealed class QuestLifecycle
         {
             monitor.LogOnce($"Could not start quest {quest.Id}. Check its Data/Quests entry.", LogLevel.Warn);
         }
+    }
+
+    internal string GetDescription(QuestJournal journal, string questId, string description, int today)
+    {
+        if (!this.index.ById.TryGetValue(questId, out QuestDefinition? quest)
+            || quest.Deadline is null || !journal.HasStarted(quest) || journal.HasFailed(quest)
+            || index.DaysRemaining(quest, today) is not int daysLeft || daysLeft < 1)
+        {
+            return description;
+        }
+
+        string countdown = daysLeft == 1
+            ? "Final day to complete this quest."
+            : $"{daysLeft} days left.";
+        if (quest.Deadline.Consequences.Any(consequence => consequence is LockOutOfSave))
+        {
+            countdown += "\nFailing this quest will get you evicted from the farm.";
+        }
+
+        return $"{description}\n\n{countdown}";
     }
 
     internal void TalkTo(QuestJournal journal, string speakerName)

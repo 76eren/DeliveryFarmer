@@ -12,20 +12,16 @@ internal sealed class QuestService
     private readonly string modId;
     private readonly QuestLifecycle lifecycle;
     private readonly QuestAssetEditor assets;
-    private readonly IMonitor monitor;
 
-
-    internal QuestService(string modId, QuestLifecycle lifecycle, QuestAssetEditor assets, IMonitor monitor)
+    internal QuestService(string modId, QuestLifecycle lifecycle, QuestAssetEditor assets)
     {
         this.modId = modId;
         this.lifecycle = lifecycle;
         this.assets = assets;
-        this.monitor = monitor;
     }
 
     internal void Register(IModEvents events)
     {
-        QuestCompletePatch.Apply(modId, OnQuestCompleted); // For rewards for completed quests I am actually using harmony instead because I am lazy.
         events.Content.AssetRequested += assets.OnAssetRequested;
         events.GameLoop.DayStarted += OnDayStarted;
         events.GameLoop.DayEnding += OnDayEnding;
@@ -66,9 +62,18 @@ internal sealed class QuestService
         }
     }
 
-    private void OnQuestCompleted(string questId)
+    internal string GetQuestDescription(string questId, string description)
     {
-        if (journals.Value is QuestJournal journal)
+        return (
+            this.journals.Value is QuestJournal journal
+            ? lifecycle.GetDescription(journal, questId, description, Game1.Date.TotalDays)
+            : description);
+    }
+
+
+    internal void OnQuestCompleted(string questId)
+    {
+        if (this.journals.Value is QuestJournal journal)
         {
             lifecycle.CompleteQuest(journal, questId);
         }

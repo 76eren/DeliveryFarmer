@@ -1,7 +1,6 @@
 namespace DeliveryFarmer.Quests;
 
 using StardewValley;
-using StardewValley.Quests;
 
 internal sealed class QuestJournal
 {
@@ -18,17 +17,7 @@ internal sealed class QuestJournal
     internal void MarkLockedOut() => Player.modData[this.LockoutKey] = "true";
     internal void ScheduleMail(string mailId) => Player.mailReceived.Add($"{modId}.Schedule.{mailId}");
 
-    internal void MarkFailed(QuestDefinition quest)
-    {
-        Player.modData[this.FailedKey(quest)] = "true";
-
-        // Only RemoveQuest takes the entry out of the journal.
-        // TODO: I am not sure if defualt behavior should be to remove the quest from the journal if failed regardless. 
-        if (Find(quest) is Quest entry)
-        {
-            entry.questDescription = quest.Description;
-        }
-    }
+    internal void MarkFailed(QuestDefinition quest) => Player.modData[this.FailedKey(quest)] = "true";
 
     internal QuestJournal(Farmer player, string modId)
     {
@@ -41,11 +30,8 @@ internal sealed class QuestJournal
         Player.mailReceived.Add("NOQUEST_" + quest.Id);
     }
 
-    private Quest? Find(QuestDefinition quest) =>
-        Player.questLog.FirstOrDefault(entry => entry.id.Value == quest.Id);
-
     internal bool IsActive(QuestDefinition quest) =>
-        Find(quest) is Quest entry && !entry.completed.Value;
+        Player.questLog.Any(entry => entry.id.Value == quest.Id && !entry.completed.Value);
 
     internal void CompleteIfActive(QuestDefinition quest)
     {
@@ -55,15 +41,13 @@ internal sealed class QuestJournal
         }
     }
 
-    internal bool TryAddOrTrack(QuestDefinition quest, int? daysLeft)
+    internal bool TryAddOrTrack(QuestDefinition quest)
     {
         // Stardew can add the quest before MFM marks the letter as read.
-        Quest? entry = Find(quest);
-        if (entry is null)
+        if (!Player.hasQuest(quest.Id))
         {
             Player.addQuest(quest.Id);
-            entry = Find(quest);
-            if (entry is null)
+            if (!Player.hasQuest(quest.Id))
             {
                 return false;
             }
@@ -75,38 +59,7 @@ internal sealed class QuestJournal
             SuppressMailAttachment(quest);
         }
 
-        if (daysLeft is int remaining && !entry.completed.Value)
-        {
-            UpdateDeadlineDescription(quest, entry, remaining);
-        }
         return true;
-    }
-
-    internal void RefreshCountdown(QuestDefinition quest, int daysLeft)
-    {
-        if (Find(quest) is Quest entry && !entry.completed.Value)
-        {
-            UpdateDeadlineDescription(quest, entry, daysLeft);
-        }
-    }
-
-    private static void UpdateDeadlineDescription(QuestDefinition definition, Quest activeQuest, int daysRemaining)
-    {
-        string countdown = daysRemaining == 1
-            ? "Final day to complete this quest."
-            : $"{daysRemaining} days left.";
-        string description = $"{definition.Description}\n\n{countdown}";
-
-        if (definition.Deadline?.Consequences.Any(consequence => consequence is LockOutOfSave) == true)
-        {
-            description += "\nFailing this quest will get you evicted from the farm.";
-        }
-
-        // The first read initializes Stardew's lazy description before we replace it, very annoying that I have to do this now...
-        if (activeQuest.questDescription != description)
-        {
-            activeQuest.questDescription = description;
-        }
     }
 
     internal bool IsMailReady(QuestDefinition quest, AfterMailRead mail, int today)
