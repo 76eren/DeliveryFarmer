@@ -57,14 +57,47 @@ internal static class QuestCatalog
 
             new(
                 Id: "eren76.DeliveryFarmer.PamIsHungry",
-                Title: "Handle with care",
+                Title: "Pam wants food, who doesn't though?",
                 Description: "Pam is hungry and needs some parsnips.",
                 Objective: "Bring Pam 6 Parsnips",
-                Goal: new DeliverItem(NpcName: "Pam", ItemId: ItemId.Parsnip.ToId(), Count: 6, Reaction: "About time, kid!$0#$b#I was starting to think you'd forgotten about me.$s#$b#These look pretty good actually...$h#$b#What do you mean I only paid you 10% of the selling price?#$b#If I were you I'd be happy that you even got anything from me. Get out of my face",
+                Goal: new DeliverItem(NpcName: "Pam", ItemId: ItemId.Parsnip.ToId(), Count: 6, Reaction: "About time, kid!$0#$b#I was starting to think you'd forgotten about me.$s#$b#These look pretty good actually...$h#$b#What do you mean I only paid you 10% of the selling price?#$b#be happy you even got anything from me kid. Get out of my face",
                 Rewards: new QuestReward[]{new GetMoney(Amount: 21)}), // 10% of 210 (parsnip selling price)
                 Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.PamIsHungry"),
                 Deadline: new QuestDeadline(
                     LastDay: new OnDate(Year: 1, Season: "spring", Day: 5),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new LockOutOfSave(),
+                    }
+                )
+            ),
+            new(
+                Id: "eren76.DeliveryFarmer.GusFish",
+                Title: "Fish for a dish",
+                Description: "Gus needs some fishes for a dish.",
+                Objective: "Bring Gus 5 Bullheads",
+                Goal: new DeliverItem(NpcName: "Gus", ItemId: ItemId.Bullhead.ToId(), Count: 5, Reaction: "Thanks! I appreciate you coming on such short notice.$0#$b#I was starting to think you'd forgotten about me.$s#$b#These look pretty good actually...$h#$b#What do you mean I only paid you 10% of the selling price?#$b#be happy you even got anything from me kid. Get out of my face",
+                Rewards: new QuestReward[]{new GetMoney(Amount: 1050)}), // Gus is a fair person and pays full price
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.GusFish"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 3),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new LockOutOfSave(),
+                    }
+                )
+            ),
+
+            new(
+                Id: "eren76.DeliveryFarmer.RobinSign",
+                Title: "A new sign for the shop",
+                Description: "Robin needs a new sign for the shop.",
+                Objective: "Bring Robin a new sign",
+                Goal: new DeliverItem(NpcName: "Robin", ItemId: ItemId.Wood.ToId(), Count:35, Reaction: "Oh thank you so much! I really needed this urgently!$h#$b#Tell you what I threw in some extra coin for the trouble",
+                Rewards: new QuestReward[]{new GetMoney(Amount: 200)}),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.RobinSign"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 3),
                     Consequences: new QuestConsequence[]
                     {
                         new LockOutOfSave(),

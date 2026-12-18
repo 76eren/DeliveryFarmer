@@ -62,6 +62,13 @@ internal sealed class QuestJournal
         return true;
     }
 
+    // MFM sets this flag when the letter enters the mailbox and clears it when read.
+    internal bool HasUnreadMail(AfterMailRead mail)
+    {
+        return Player.mailReceived.Contains(mail.MailId + "::Valid") && !Player.mailReceived.Contains(mail.MailId);
+    }
+
+
     internal bool IsMailReady(QuestDefinition quest, AfterMailRead mail, int today)
     {
         if (Player.mailReceived.Contains(mail.MailId) || Player.hasQuest(quest.Id))
@@ -74,11 +81,10 @@ internal sealed class QuestJournal
             return false;
         }
 
-        // Mail Framework Mod adds this flag when the unread letter enters the mailbox.
         string availableFlag = $"{modId}/MailAvailable/{quest.Id}";
         if (!Player.modData.TryGetValue(availableFlag, out string? availableDay))
         {
-            if (!Player.mailReceived.Contains(mail.MailId + "::Valid"))
+            if (!HasUnreadMail(mail))
             {
                 return false;
             }

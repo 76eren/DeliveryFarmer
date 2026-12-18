@@ -3,6 +3,7 @@
     "Id": "eren76.DeliveryFarmer.HaleyIntroduction",
     "Title": "Say bye to your old life!",
     "Text": "Hey... Farmer^^Sorry I forgot your name, luckily that isn't very important. I am Haley, and I heard from the mayor that you are going to be a delivery person! Sorry I lied, I came up with the idea. Come find me today. I need to know you can find a person before I trust you with a parcel. Miss today and you lose the farm by the way, I might happen to have some dirt on the mayor so beware.^^Haley",
+    "KeepValid": true,
     "Repeatable": false,
     "Date": "1 spring Y1",
     "Days": [1],
@@ -14,20 +15,43 @@
     "Id": "eren76.DeliveryFarmer.FirstDelivery",
     "Title": "A delivery for Haley",
     "Text": "Hi @,^^Bring me a daffodil. I'm taking the first picture for the delivery book, and I want something yellow in it.^^Haley",
+    "KeepValid": true,
     "Repeatable": false,
     "Date": "2 spring Y1",
     "Days": [2],
     "Seasons": ["spring"],
     "GameStateQuery": "YEAR 1 1"
   },
-
   {
     "Id": "eren76.DeliveryFarmer.PamIsHungry",
     "Title": "You are a farmer, right?",
     "Text": "Hey kid,^^I heard from a certain blonde girl that you are doing deliveries. Bring me 6 parnsnips. I have very little patience so be quick about it, or else I will tell Haley you should probably head back to your 9-5 job.^^Pam",
+    "KeepValid": true,
     "Repeatable": false,
     "Date": "2 spring Y1",
     "Days": [2],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.GusFish",
+    "Title": "Need fishes for a dish",
+    "Text": "Hey @,^^I really need your help right now. I am trying to make a new dish for however I am in need of some Bullheads. Haley told me I could contact you for short nontice deliveries. Something about a delivery service? I am not completely up to date but please bring the fishes to me urgently. ^^Gus",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "3 spring Y1",
+    "Days": [3],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.RobinSign",
+    "Title": "A new sign for the shop",
+    "Text": "Hello fellow blue collar worker!,^^I've recently noticed that the sign on the shop is getting a bit old. I was wondering if you could help me get a new one. I've got a new client coming tomorrow so I need the materials delivered to me by today^^Robin",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "3 spring Y1",
+    "Days": [3],
     "Seasons": ["spring"],
     "GameStateQuery": "YEAR 1 1"
   }

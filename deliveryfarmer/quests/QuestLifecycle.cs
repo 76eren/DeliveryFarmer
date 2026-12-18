@@ -122,19 +122,30 @@ internal sealed class QuestLifecycle
         {
             if (journal.HasStarted(quest))
             {
-                ApplyMissedDeadline(journal, quest);
+                if (journal.IsActive(quest))
+                {
+                    ApplyMissedDeadline(journal, quest);
+                }
             }
-            else if (quest.Start is AfterMailRead)
+
+            // I am still not sure if this is the correct approach to prevent the player from exploiting the mail system...
+            else if (quest.Start is AfterMailRead mail)
             {
-                // Prevent an unread letter from starting an expired quest.
+                // Block late acceptance even if the letter hasn't arrived yet.
                 journal.SuppressMailAttachment(quest);
+
+                // This makes sure the player cannot exploit skipping a punishment by just not reading the mail the quest triggers
+                if (journal.HasUnreadMail(mail))
+                {
+                    ApplyMissedDeadline(journal, quest);
+                }
             }
         }
     }
 
     private static void ApplyMissedDeadline(QuestJournal journal, QuestDefinition quest)
     {
-        if (quest.Deadline is null || journal.HasFailed(quest) || !journal.IsActive(quest))
+        if (quest.Deadline is null || journal.HasFailed(quest))
         {
             return;
         }
