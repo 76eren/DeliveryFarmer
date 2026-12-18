@@ -19,7 +19,7 @@ internal static class Consequences
                 break;
 
             case SendMail mail:
-                journal.ScheduleMail(mail.MailId);
+                journal.ScheduleMail(mail);
                 break;
 
             case LockOutOfSave:

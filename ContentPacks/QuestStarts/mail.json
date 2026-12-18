@@ -2,7 +2,7 @@
   {
     "Id": "eren76.DeliveryFarmer.HaleyIntroduction",
     "Title": "Say bye to your old life!",
-    "Text": "Hey... Farmer^^Sorry I forgot your name, luckily that isn't very important. I am Haley, and I heard from the mayor that you are going to be a delivery person! Sorry I lied, I came up with the idea. Anyhow Come meet me first! TODAY^^Haley",
+    "Text": "Hey... Farmer^^Sorry I forgot your name, luckily that isn't very important. I am Haley, and I heard from the mayor that you are going to be a delivery person! Sorry I lied, I came up with the idea. Come find me today. I need to know you can find a person before I trust you with a parcel. Miss today and you lose the farm by the way, I might happen to have some dirt on the mayor so beware.^^Haley",
     "Repeatable": false,
     "Date": "1 spring Y1",
     "Days": [1],
@@ -13,7 +13,18 @@
   {
     "Id": "eren76.DeliveryFarmer.FirstDelivery",
     "Title": "A delivery for Haley",
-    "Text": "Hi @,^^Time for your first delivery! I very much require a Daffodil, make sure I get one!^^Haley",
+    "Text": "Hi @,^^Bring me a daffodil. I'm taking the first picture for the delivery book, and I want something yellow in it.^^Haley",
+    "Repeatable": false,
+    "Date": "2 spring Y1",
+    "Days": [2],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+
+  {
+    "Id": "eren76.DeliveryFarmer.PamIsHungry",
+    "Title": "You are a farmer, right?",
+    "Text": "Hey kid,^^I heard from a certain blonde girl that you are doing deliveries. Bring me 6 parnsnips. I have very little patience so be quick about it, or else I will tell Haley you should probably head back to your 9-5 job.^^Pam",
     "Repeatable": false,
     "Date": "2 spring Y1",
     "Days": [2],

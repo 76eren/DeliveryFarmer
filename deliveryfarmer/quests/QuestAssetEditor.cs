@@ -21,7 +21,12 @@ internal sealed class QuestAssetEditor
     {
         if (e.NameWithoutLocale.IsEquivalentTo("DIGUS.MailFrameworkMod/MailData"))
         {
-            e.Edit(AttachMailQuests, AssetEditPriority.Late);
+            e.Edit(asset =>
+            {
+                IDictionary letters = (IDictionary)asset.Data;
+                AttachMailQuests(letters);
+                ConfigureFailureMail(letters);
+            }, AssetEditPriority.Late);
             return;
         }
 
@@ -41,9 +46,8 @@ internal sealed class QuestAssetEditor
     }
 
     // Keep quest IDs out of mail.json by attaching the catalogue's quests at load time.
-    private void AttachMailQuests(IAssetData asset)
+    private void AttachMailQuests(IDictionary letters)
     {
-        IDictionary letters = (IDictionary)asset.Data;
         foreach (IGrouping<string, QuestDefinition> group in index.ByMail)
         {
             if (letters[group.Key] is not object letter)
@@ -69,6 +73,37 @@ internal sealed class QuestAssetEditor
             {
                 field.SetValue(text);
             }
+        }
+    }
+
+    private void ConfigureFailureMail(IDictionary letters)
+    {
+        foreach (SendMail mail in index.FailureMails)
+        {
+            if (letters[mail.MailId] is not object letter)
+            {
+                monitor.LogOnce($"Missing quest failure letter '{mail.MailId}'.", LogLevel.Warn);
+                continue;
+            }
+
+            string flag = mail.ScheduleFlag;
+            AddMailFlag(letter, "MailReceived", flag);
+            AddMailFlag(letter, "MailReceivedToRemove", flag);
+            reflection.GetField<bool>(letter, "RequireAllMailReceived").SetValue(true);
+        }
+    }
+
+    private void AddMailFlag(object letter, string fieldName, string flag)
+    {
+        IReflectedField<List<string>> field = reflection.GetField<List<string>>(letter, fieldName);
+        List<string>? flags = field.GetValue();
+        if (flags is null)
+        {
+            field.SetValue(new List<string> { flag });
+        }
+        else if (!flags.Contains(flag))
+        {
+            flags.Add(flag);
         }
     }
 

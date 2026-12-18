@@ -7,6 +7,13 @@
       "Entries": {
         "Introduction": "Hey Farmer!$0#$b#Did Mayor Lewis tell you about the delivery service already? That was my idea.$0#$b#I've already got tons of ideas... $h#$b#We are going to break you...$h#$b#I mean just slightly challenge you... of course#$b#I will be sending you a request soon, so make sure you are ready for it!$0#$b#Also I have told the others about your services as well.$h"
       }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Lewis",
+      "Entries": {
+        "Introduction": "Hey {{playername}}!$0#$b#Did you see my mail already? I hope I didn't scare you off!$0#$b#Don't worry too much about it... well you should worry a little bit.$0#$b#But I am sure you will be fine."
+      }
     }
   ]
 }

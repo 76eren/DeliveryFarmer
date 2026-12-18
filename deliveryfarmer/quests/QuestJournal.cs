@@ -15,7 +15,7 @@ internal sealed class QuestJournal
     internal bool HasFailed(QuestDefinition quest) => Player.modData.ContainsKey(this.FailedKey(quest));
     internal bool IsLockedOut => Player.modData.ContainsKey(this.LockoutKey);
     internal void MarkLockedOut() => Player.modData[this.LockoutKey] = "true";
-    internal void ScheduleMail(string mailId) => Player.mailReceived.Add($"{modId}.Schedule.{mailId}");
+    internal void ScheduleMail(SendMail mail) => Player.mailReceived.Add(mail.ScheduleFlag);
 
     internal void MarkFailed(QuestDefinition quest) => Player.modData[this.FailedKey(quest)] = "true";
 

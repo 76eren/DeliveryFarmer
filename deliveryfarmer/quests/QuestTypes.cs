@@ -20,7 +20,10 @@ internal sealed record QuestDeadline(
 internal abstract record QuestConsequence;
 internal sealed record Fine(int Amount) : QuestConsequence;
 internal sealed record RemoveQuest() : QuestConsequence;
-internal sealed record SendMail(string MailId) : QuestConsequence;
+internal sealed record SendMail(string MailId) : QuestConsequence
+{
+    internal string ScheduleFlag => $"{MailId}.Scheduled";
+}
 internal sealed record LockOutOfSave() : QuestConsequence;
 
 internal abstract record QuestReward;
