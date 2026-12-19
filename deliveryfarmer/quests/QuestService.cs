@@ -5,6 +5,7 @@ using StardewModdingAPI.Events;
 using StardewModdingAPI.Utilities;
 using StardewValley;
 using StardewValley.Menus;
+using StardewValley.Quests;
 
 internal sealed class QuestService
 {
@@ -70,6 +71,10 @@ internal sealed class QuestService
             : description);
     }
 
+
+    internal bool TryPayNpc(Quest entry, NPC npc, bool probe) =>
+        journals.Value is QuestJournal journal && journal.Player == Game1.player
+            && lifecycle.TryPayNpc(journal, entry, npc, probe);
 
     internal void OnQuestCompleted(string questId)
     {

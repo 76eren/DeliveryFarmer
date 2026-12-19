@@ -109,7 +109,7 @@ internal sealed class QuestAssetEditor
 
     private static string ToGameData(QuestDefinition quest) => quest.Goal switch
     {
-        TalkToNpc => $"Basic/{quest.Title}/{quest.Description}/{quest.Objective}/null/-1/0/-1/false",
+        TalkToNpc or PayNpc => $"Basic/{quest.Title}/{quest.Description}/{quest.Objective}/null/-1/0/-1/false",
         DeliverItem goal => $"ItemDelivery/{quest.Title}/{quest.Description}/{quest.Objective}/{goal.NpcName} {goal.ItemId} {goal.Count}/-1/0/-1/false/{goal.Reaction}",
         _ => throw new NotSupportedException($"Unsupported quest goal for {quest.Id}")
     };

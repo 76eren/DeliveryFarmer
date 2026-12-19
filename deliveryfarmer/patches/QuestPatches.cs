@@ -2,6 +2,7 @@ namespace DeliveryFarmer.Patches;
 
 using DeliveryFarmer.Quests;
 using HarmonyLib;
+using StardewValley;
 using StardewValley.Quests;
 
 internal static class QuestPatches
@@ -22,6 +23,11 @@ internal static class QuestPatches
         harmony.Patch(
             original: AccessTools.Method(typeof(Quest), nameof(Quest.GetDescription), Type.EmptyTypes),
             postfix: new HarmonyMethod(typeof(QuestDescriptionPatch), nameof(QuestDescriptionPatch.Postfix))
+        );
+
+        harmony.Patch(
+            original: AccessTools.Method(typeof(Quest), nameof(Quest.OnNpcSocialized), new Type[] { typeof(NPC), typeof(bool) }),
+            postfix: new HarmonyMethod(typeof(QuestPaymentPatch), nameof(QuestPaymentPatch.Postfix))
         );
     }
 }

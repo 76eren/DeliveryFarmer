@@ -2,6 +2,7 @@ namespace DeliveryFarmer.Quests;
 
 using StardewModdingAPI;
 using StardewValley;
+using StardewValley.Quests;
 
 internal sealed class QuestLifecycle
 {
@@ -93,6 +94,43 @@ internal sealed class QuestLifecycle
         {
             journal.CompleteIfActive(quest);
         }
+    }
+
+    // This is a bit of a hack and a concequence of using Harmony
+    internal bool TryPayNpc(QuestJournal journal, Quest entry, NPC npc, bool probe)
+    {
+        if (entry.completed.Value || entry.id.Value is not string questId
+            || !index.ById.TryGetValue(questId, out QuestDefinition? quest)
+            || quest.Goal is not PayNpc payment || payment.NpcName != npc.Name)
+        {
+            return false;
+        }
+
+        if (!journal.HasStarted(quest) || journal.HasFailed(quest) || !journal.Player.questLog.Contains(entry)
+            || index.DaysRemaining(quest, Game1.Date.TotalDays) < 1
+            || payment.Amount <= 0 || journal.Player.Money < payment.Amount)
+        {
+            return false;
+        }
+
+        if (probe)
+        {
+            return true;
+        }
+
+        Dialogue reaction = new Dialogue(npc, null, payment.Reaction);
+
+        // Only charge once Stardew has accepted the completion.
+        entry.questComplete();
+        if (!entry.completed.Value)
+        {
+            return false;
+        }
+
+        journal.Player.Money -= payment.Amount;
+        npc.CurrentDialogue.Push(reaction);
+        Game1.drawDialogue(npc);
+        return true;
     }
 
     internal void CompleteQuest(QuestJournal journal, string questId)

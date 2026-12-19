@@ -54,5 +54,16 @@
     "Days": [3],
     "Seasons": ["spring"],
     "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.HaleyWantsMoney",
+    "Title": "Come to me now, just not empty handed",
+    "Text": "@, listen up!^^I heard from Gus and Robin you did some tasks for them. Good job! Listening exactly how I taught you. That got me thinking, I really would like some new shoes. Good thing you've been paid by Gus and Robin, how kind of them.^^Come talk to me, then we can go shopping together! If it makes you feel better think of it as a tax that goes to a good cause.^^Haley",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "4 spring Y1",
+    "Days": [4],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
   }
 ]
