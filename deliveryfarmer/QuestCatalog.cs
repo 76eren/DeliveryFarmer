@@ -25,7 +25,7 @@ internal static class QuestCatalog
                 Title: "Meet Haley",
                 Description: "Haley wants to meet you, better go see her before she gets mad.",
                 Objective: "Meet Haley",
-                Goal: new TalkToNpc(NpcName: "Haley"),
+                Goal: new TalkToNpc(NpcName: NpcName.Haley.ToId()),
                 Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.HaleyIntroduction"),
                 Deadline: new QuestDeadline(
                     LastDay: new OnDate(Year: 1, Season: "spring", Day: 1),
@@ -39,9 +39,9 @@ internal static class QuestCatalog
             new(
                 Id: "eren76.DeliveryFarmer.BringHaleyDaffodil",
                 Title: "Handle with care",
-                Description: "Haley wants a daffodil for her delivery book.",
+                Description: "Haley wants something yellow for her picture book and has requested a daffodil, although it sounds less like a request and more like a demand.",
                 Objective: "Bring Haley 1 Daffodil",
-                Goal: new DeliverItem(NpcName: "Haley", ItemId: ItemId.Daffodil.ToId(), Count: 1, Reaction: "Thanks for the delivery!",
+                Goal: new DeliverItem(NpcName: NpcName.Haley.ToId(), ItemId: ItemId.Daffodil.ToId(), Count: 1, Reaction: "Thanks for the delivery!",
                 Rewards: new QuestReward[]{new GetMoney(Amount: 100)}),
                 Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.FirstDelivery"),
                 Deadline: new QuestDeadline(
@@ -57,10 +57,10 @@ internal static class QuestCatalog
 
             new(
                 Id: "eren76.DeliveryFarmer.PamIsHungry",
-                Title: "Food for Pam",
+                Title: "Drunk and hungry",
                 Description: "Pam is hungry and needs some parsnips.",
                 Objective: "Bring Pam 6 Parsnips",
-                Goal: new DeliverItem(NpcName: "Pam", ItemId: ItemId.Parsnip.ToId(), Count: 6, Reaction: "About time, kid!$0#$b#I was starting to think you'd forgotten about me.$s#$b#These look pretty good actually...$h#$b#What do you mean I only paid you 10% of the selling price?#$b#be happy you even got anything from me kid. Get out of my face",
+                Goal: new DeliverItem(NpcName: NpcName.Pam.ToId(), ItemId: ItemId.Parsnip.ToId(), Count: 6, Reaction: "About time, kid!$0#$b#I was starting to think you'd forgotten about me.$s#$b#These look pretty good actually...$h#$b#What do you mean I only paid you 10% of the selling price?#$b#be happy you even got anything from me kid. Get out of my face",
                 Rewards: new QuestReward[]{new GetMoney(Amount: 21)}), // 10% of 210 (parsnip selling price)
                 Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.PamIsHungry"),
                 Deadline: new QuestDeadline(
@@ -76,7 +76,7 @@ internal static class QuestCatalog
                 Title: "Fish for a dish",
                 Description: "Gus needs some fishes for a dish.",
                 Objective: "Bring Gus 5 Bullheads",
-                Goal: new DeliverItem(NpcName: "Gus", ItemId: ItemId.Bullhead.ToId(), Count: 5, Reaction: "This is exactly what I needed!$h#$b#Here is your payment... I'll tell Haley about your good work.",
+                Goal: new DeliverItem(NpcName: NpcName.Gus.ToId(), ItemId: ItemId.Bullhead.ToId(), Count: 5, Reaction: "This is exactly what I needed!$h#$b#Here is your payment... I'll tell Haley about your good work.",
                 Rewards: new QuestReward[]{new GetMoney(Amount: 1050)}), // Gus is a fair person and pays full price
                 Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.GusFish"),
                 Deadline: new QuestDeadline(
@@ -93,7 +93,7 @@ internal static class QuestCatalog
                 Title: "A new sign for the shop",
                 Description: "Robin needs a new sign for the shop.",
                 Objective: "Bring Robin a new sign",
-                Goal: new DeliverItem(NpcName: "Robin", ItemId: ItemId.Wood.ToId(), Count:35, Reaction: "Oh thank you so much! I really needed this urgently!$h#$b#Tell you what, I'll throw you in some extra coin for the trouble",
+                Goal: new DeliverItem(NpcName: NpcName.Robin.ToId(), ItemId: ItemId.Wood.ToId(), Count:35, Reaction: "Oh thank you so much! I really needed this urgently!$h#$b#Tell you what, I'll throw you in some extra coin for the trouble",
                 Rewards: new QuestReward[]{new GetMoney(Amount: 200)}),
                 Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.RobinSign"),
                 Deadline: new QuestDeadline(
@@ -111,9 +111,10 @@ internal static class QuestCatalog
                 Description: "Haley wants some new shoes.",
                 Objective: "Talk to Haley and pay her 550g.",
                 Goal: new PayNpc(
-                    NpcName: "Haley",
+                    Rewards: new QuestReward[]{new GetItem(ItemId.Wood.ToId(), Amount: 200)},
+                    NpcName: NpcName.Haley.ToId(),
                     Amount: 550,
-                    Reaction: "All 550? Perfect!$h#$b#I was going to get the pink ones, but now I think I want the white ones.#$b#Good mutt., @!$h"
+                    Reaction: "All 550? Perfect!$h#$b#I was going to get the pink ones, but now I think I want the white ones.#$b#Good mutt., @!$h#$b#I don't really have anything to reward you with, so here is some wood I found yesterday. Maybe you'll need it sometime"
                 ),
                 Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.HaleyWantsMoney"),
                 Deadline: new QuestDeadline(
@@ -131,7 +132,7 @@ internal static class QuestCatalog
                 Description: "Clint needs some copper ores.",
                 Objective: "Bring clint 15x copper ores.",
                 Goal: new DeliverItem(
-                    NpcName: "Clint",
+                    NpcName: NpcName.Clint.ToId(),
                     Reaction: "Thanks for the ores!",
                     ItemId: ItemId.CopperOre.ToId(),
                     Count: 15,
@@ -153,7 +154,7 @@ internal static class QuestCatalog
                 Description: "Abigail wants quartz.",
                 Objective: "Bring Abigail 6 quartz.",
                 Goal: new DeliverItem(
-                    NpcName: "Abigail",
+                    NpcName: NpcName.Abigail.ToId(),
                     Reaction: "Yum! Thanks for the quartz!",
                     ItemId: ItemId.Quartz.ToId(),
                     Count: 6,
@@ -161,7 +162,7 @@ internal static class QuestCatalog
                 ),
                 Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.AbigailWantsQuartz"),
                 Deadline: new QuestDeadline(
-                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 6),
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 7),
                     Consequences: new QuestConsequence[]
                     {
                         new SendMail(MailId: "eren76.DeliveryFarmer.AbigailWantsQuartzFailed"),
@@ -173,12 +174,12 @@ internal static class QuestCatalog
             // So the idea is that the Abigail quest above doesn't actually lock you out of the game HOWEVER you do kind of need the money she gives you to pay the mayor. 
             new(
                 Id: "eren76.DeliveryFarmer.MayorWantsMoney",
-                Title: "Tax collection",
+                Title: "Oh no, taxes!",
                 Description: "The mayor wants you to pay your taxes.",
                 Objective: "Bring the mayor 2100g.",
                 Goal: new PayNpc(
-                    NpcName: "Lewis",
-                    Reaction: "You're a good citizen, @!$h#$b#Palican Town is lucky to have such a hardworking farmer like you!$h",
+                    NpcName: NpcName.Lewis.ToId(),
+                    Reaction: "You're a good citizen, @!$h#$b#Pelican Town is lucky to have such a hardworking farmer like you!$h",
                     Amount: 2100
                 ),
                 Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.MayorWantsMoney"),
@@ -190,6 +191,119 @@ internal static class QuestCatalog
                     }
                 )
             ),
+
+            new(
+                Id: "eren76.DeliveryFarmer.PennyWantsGreenBean",
+                Title: "A lesson that grows",
+                Description: "Penny wants you to bring her some green beans.",
+                Objective: "Bring Penny 5 green beans.",
+                Goal: new DeliverItem(
+                    NpcName: NpcName.Penny.ToId(),
+                    Reaction: "Thanks so much! Now I can finally show Vincent!$h",
+                    Count: 5,
+                    ItemId: ItemId.GreenBean.ToId()
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.PennyWantsGreenBean"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 17),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new LockOutOfSave(),
+                    }
+                )
+            ),
+
+            // So with all tasks going on I dont want the player to ignore the mines, so this will give them an extra incentive to go down there and not be surprised if I ask later for somehting in the mines.
+            // Quest starts on the 6th, so 2 weeks currently. Might need tweaking later...
+            new(
+                Id: "eren76.DeliveryFarmer.BatResearch",
+                Title: "Aren't bats for baseball?",
+                Description: "Demetrius mentioned he wants to do research on the bats.",
+                Objective: "Bring Demetrius 12 bat wings.",
+                Goal: new DeliverItem(
+                    NpcName: NpcName.Demetrius.ToId(),
+                    Reaction: "Thanks so much! The town sure will benefit from this research!$h#$b#I have given you 2000g, I would suggest upgrading your pickaxe and continuing your exploration of the mines.#$b#No really I am being serious this is an actual suggestion...",
+                    Count: 12,
+                    ItemId: ItemId.BatWing.ToId(),
+                    Rewards: new QuestReward[]{new GetMoney(Amount: 2000)}
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.BatResearch"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 20),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new LockOutOfSave(),
+                    }
+                )
+            ),
+
+            new(
+                Id: "eren76.DeliveryFarmer.SummoningTheArchMother",
+                Title: "The summoning",
+                Description: "Emily wants to summon Mother Arch. Bring her the materials needed for the ritual.",
+                Objective: "Bring Emily 3 Topaz.",
+                Goal: new DeliverItem(
+                    NpcName: NpcName.Emily.ToId(),
+                    Reaction: "Thanks so so much farmer! Now I can finally summon the patron!$h#$b#Also please do not mention this to anyone...$s",
+                    Count: 4,
+                    ItemId: ItemId.Topaz.ToId(),
+                    Rewards: new QuestReward[]{new GetMoney(Amount: 500)}
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.SummoningTheArchMother"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 12),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new LockOutOfSave(),
+                    }
+                )
+            ),
+
+            // The next day I will send a quest for eggs, so this (optional) quest gives the player money to buy a coop and start raising chickens.
+            new(
+                Id: "eren76.DeliveryFarmer.CoralGathering",
+                Title: "Creative Block",
+                Description: "Leah hopes some coral will inspire her next art piece.",
+                Objective: "Bring Leah 5 Coral. She will reward you with 3000g",
+                Goal: new DeliverItem(
+                    NpcName: NpcName.Leah.ToId(),
+                    Reaction: "Thanks so so much farmer! Now I can finally attempt to work on my next piece!$h#$b#What was that? It's called a 'creative block'? Oh good to know...$s",
+                    Count: 5,
+                    ItemId: ItemId.Coral.ToId(),
+                    Rewards: new QuestReward[]{new GetMoney(Amount: 3000)}
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.CoralGathering"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 9),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new RemoveQuest(),
+                    }
+                )
+            ),
+
+            
+            // new(
+            //     Id: "eren76.DeliveryFarmer.EggsForAlex",
+            //     Title: "In need for some eggs",
+            //     Description: "Alex needs some eggs for his training.",
+            //     Objective: "Bring Alex one egg.",
+            //     Goal: new DeliverItem(
+            //         NpcName: NpcName.Alex.ToId(),
+            //         Reaction: "Thanks so so much farmer! Now I can finally attempt to work on my next piece!$h#$b#What was that? It's called a 'creative block'? Oh good to know...$s",
+            //         Count: 1,
+            //         ItemId: ItemId.WhiteEgg.ToId(),
+            //         Rewards: new QuestReward[]{new GetMoney(Amount: 3000)}
+            //     ),
+            //     Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.CoralGathering"),
+            //     Deadline: new QuestDeadline(
+            //         LastDay: new OnDate(Year: 1, Season: "spring", Day: 9),
+            //         Consequences: new QuestConsequence[]
+            //         {
+            //             new RemoveQuest(),
+            //         }
+            //     )
+            // ),
 
 
 

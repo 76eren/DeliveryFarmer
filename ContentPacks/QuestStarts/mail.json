@@ -14,7 +14,7 @@
   {
     "Id": "eren76.DeliveryFarmer.FirstDelivery",
     "Title": "A delivery for Haley",
-    "Text": "Hi @,^^Bring me a daffodil. I'm taking the first picture for the delivery book, and I want something yellow in it.^^Haley",
+    "Text": "Hi @,^^Bring me a daffodil. I'm taking the first picture in my picture book, and I want something yellow in it. Be quick about it!^^Haley",
     "KeepValid": true,
     "Repeatable": false,
     "Date": "2 spring Y1",
@@ -96,6 +96,61 @@
     "Repeatable": false,
     "Date": "5 spring Y1",
     "Days": [5],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.PennyWantsGreenBean",
+    "Title": "Vincent isn't very bright",
+    "Text": "Hi @,^^As you may know I tutor Vincent and Jas. However yesterday Vincent tried to convince me green beans grow underground. Could you bring me some green beans so I can show him and perhaps even cook something up with them?^^Penny",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "6 spring Y1",
+    "Days": [6],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.BatResearch",
+    "Title": "Bat research",
+    "Text": "Hey Farmer^^I heard the mines opened up yesterday. This is a great research opportunity for us. Currently very little is known about the bats in the mines, and the mayor and I would like to change that and see if there is any opportunity to use our discoveries for the good of the town. I am asking you to bring me bat wings.^You can find bats starting on floor 31. I am aware that with all the things going on right now this might take you a while, so the mayor has given you some extra time to get to this level.^^Thank you for your help, and I hope to see you soon!^^Demetrius",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "6 spring Y1",
+    "Days": [6],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.SummoningTheArchMother",
+    "Title": "The summoning",
+    "Text": "Hi @,^^I hope you are doing fabulously on this fine day! Without wasting your time I will immediately cut to the chase, I am planning on trying to contact Mother Arch using a summoning ritual, however I am in need of some gems for the ritual. Would you be so kind to bring me the materials I need?^I usually don't like pressuring you but I really need to perform this ritual so I have told Haley about this as well.^Emily",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "6 spring Y1",
+    "Days": [6],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.CoralGathering",
+    "Title": "An island of coral",
+    "Text": "Hi @,^^I really want some new inspiration for my next art project. What is writer's block for artists called again? I have no idea, but that is fine because I might know an item that could help me get some inspiration! Could you bring me 5 pieces of coral from the beach? I am willing to pay you good money for the delivery, and I really do have a feeling some extra pocket money could come in handy. Please do not feel pressured to accept my request of course.^Leah",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "7 spring Y1",
+    "Days": [7],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.AlexNeedsProteine",
+    "Title": "In need for some eggs",
+    "Text": "Hey @,^^For my new training regime I need to increase my protein intake. Did you know a single egg contains about 6-7 grams of protein? Doctor Harvey told me so. My training regime doesn't start until some time later but I thought I would let you know in advance.",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "8 spring Y1",
+    "Days": [8],
     "Seasons": ["spring"],
     "GameStateQuery": "YEAR 1 1"
   }
