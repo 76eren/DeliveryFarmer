@@ -5,5 +5,12 @@
     "Text": "@,^^What are you doing? No what are you actually doing, or rather what have you been doing?^I asked for a SINGLE Daffodil, and you couldn't even do that? They literally grow by the side of the road, how incompetent are you?^^Lewis agreed to a 100g fine. I don't need Lewis' permission anyways, so try me again, I dare you to in fact do better!^^Haley",
     "KeepValid": true,
     "Repeatable": false
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.AbigailWantsQuartzFailed",
+    "Title": "I don't need quartz anymore",
+    "Text": "Hi @,^^Remember when I sent you that mail about me craving quartz? Well, I don't need it anymore. I don't really crave it anymore, just pretend like you never received my mail alright.^^Abigail",
+    "KeepValid": true,
+    "Repeatable": false
   }
 ]

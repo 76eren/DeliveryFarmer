@@ -125,6 +125,75 @@ internal static class QuestCatalog
                 )
             ),
 
+            new(
+                Id: "eren76.DeliveryFarmer.ClintWantsOres",
+                Title: "Blacksmith's ores",
+                Description: "Clint needs some copper ores.",
+                Objective: "Bring clint 15x copper ores.",
+                Goal: new DeliverItem(
+                    NpcName: "Clint",
+                    Reaction: "Thanks for the ores!",
+                    ItemId: ItemId.CopperOre.ToId(),
+                    Count: 15,
+                    Rewards: new QuestReward[]{new GetMoney(Amount: 100)}
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.ClintWantsOres"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 5),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new LockOutOfSave(),
+                    }
+                )
+            ),
+
+            new(
+                Id: "eren76.DeliveryFarmer.AbigailWantsQuartz",
+                Title: "Soul food",
+                Description: "Abigail wants quartz.",
+                Objective: "Bring Abigail 6 quartz.",
+                Goal: new DeliverItem(
+                    NpcName: "Abigail",
+                    Reaction: "Yum! Thanks for the quartz!",
+                    ItemId: ItemId.Quartz.ToId(),
+                    Count: 6,
+                    Rewards: new QuestReward[]{new GetMoney(Amount: 2000)}
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.AbigailWantsQuartz"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 6),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new SendMail(MailId: "eren76.DeliveryFarmer.AbigailWantsQuartzFailed"),
+                        new RemoveQuest(),
+                    }
+                )
+            ),
+
+            // So the idea is that the Abigail quest above doesn't actually lock you out of the game HOWEVER you do kind of need the money she gives you to pay the mayor. 
+            new(
+                Id: "eren76.DeliveryFarmer.MayorWantsMoney",
+                Title: "Tax collection",
+                Description: "The mayor wants you to pay your taxes.",
+                Objective: "Bring the mayor 2100g.",
+                Goal: new PayNpc(
+                    NpcName: "Lewis",
+                    Reaction: "You're a good citizen, @!$h#$b#Palican Town is lucky to have such a hardworking farmer like you!$h",
+                    Amount: 2100
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.MayorWantsMoney"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 6),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new LockOutOfSave(),
+                    }
+                )
+            ),
+
+
+
+
         };
     }
 

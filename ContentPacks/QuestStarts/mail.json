@@ -58,11 +58,44 @@
   {
     "Id": "eren76.DeliveryFarmer.HaleyWantsMoney",
     "Title": "Come to me now, just not empty handed",
-    "Text": "@, listen up!^^I heard from Gus and Robin you did some tasks for them. Good job! Listening exactly how I taught you. That got me thinking, I really would like some new shoes. Good thing you've been paid by Gus and Robin, how kind of them.^^Come talk to me, then we can go shopping together! If it makes you feel better think of it as a tax that goes to a good cause.^^Haley",
+    "Text": "@, listen up!^^I heard from Gus and Robin you did some tasks for them. Good job! Listening to me exactly how I told you to listen to me. I was thinking this morning and I really would like some new shoes. Good thing you've been paid by Gus and Robin, how kind of them.^^Come talk to me, then we can go shopping together! If it makes you feel better think of it as a non-optional donation that goes to a good cause.^^Haley",
     "KeepValid": true,
     "Repeatable": false,
     "Date": "4 spring Y1",
     "Days": [4],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.ClintWantsOres",
+    "Title": "Blacksmith without ores",
+    "Text": "Hey farmer.^^I want to make a new ring for my collection, but I am short on materials. I heard the mines got opened up again today, please bring me some copper ores.^^Clint",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "5 spring Y1",
+    "Days": [5],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.AbigailWantsQuartz",
+    "Title": "I am hungry",
+    "Text": "Hey @.^^Did you hear? The mines are open again! I would go in there myself but that would make my dad worry... ^The reason I am sending you this mail is because there is something in those mines that I really really crave, quarz. Would you be so kind to bring me some? I'll pay you 2000g for your efforts.^If you aren't up for this task I totally understand, you don't have to if it's too much trouble. I won't tell anybody.^^Abigail",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "5 spring Y1",
+    "Days": [5],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.MayorWantsMoney",
+    "Title": "Tax collection",
+    "Text": "Hey farmer^^I have come to collect this town's taxes, I have done the calculations (while taking into considering your grandfather's debts as well) and your total comes down to 2100g. I don't care how you pay it off but if you would like to still be able to reside in this town I will need that money by tomorrow.",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "5 spring Y1",
+    "Days": [5],
     "Seasons": ["spring"],
     "GameStateQuery": "YEAR 1 1"
   }
