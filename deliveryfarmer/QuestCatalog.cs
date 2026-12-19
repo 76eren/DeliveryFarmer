@@ -140,7 +140,7 @@ internal static class QuestCatalog
                 ),
                 Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.ClintWantsOres"),
                 Deadline: new QuestDeadline(
-                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 5),
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 6),
                     Consequences: new QuestConsequence[]
                     {
                         new LockOutOfSave(),
@@ -245,7 +245,7 @@ internal static class QuestCatalog
                 Goal: new DeliverItem(
                     NpcName: NpcName.Emily.ToId(),
                     Reaction: "Thanks so so much farmer! Now I can finally summon the patron!$h#$b#Also please do not mention this to anyone...$s",
-                    Count: 4,
+                    Count: 3,
                     ItemId: ItemId.Topaz.ToId(),
                     Rewards: new QuestReward[]{new GetMoney(Amount: 500)}
                 ),
@@ -286,7 +286,7 @@ internal static class QuestCatalog
             // Needing a brown egg is sadly a limitation and I don't want to patch this with harmony
             // Assuming is quest arrives at 8th and the player immediately starts: building coop takes 3 days and the chicken takes 3 days to grow. We have from the 14th until the 21th which should be enough time 
             new(
-                Id: "eren76.DeliveryFarmer.EggsForAlex",
+                Id: "eren76.DeliveryFarmer.AlexNeedsProteine",
                 Title: "In need for some eggs",
                 Description: "Alex needs some eggs for his training.",
                 Objective: "Bring Alex one brown egg.",
@@ -297,7 +297,7 @@ internal static class QuestCatalog
                     ItemId: ItemId.BrownEgg.ToId(),
                     Rewards: new QuestReward[]{new GetMoney(Amount: 50)}
                 ),
-                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.EggsForAlex"),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.AlexNeedsProteine"),
                 Deadline: new QuestDeadline(
                     LastDay: new OnDate(Year: 1, Season: "spring", Day: 21),
                     Consequences: new QuestConsequence[]
