@@ -282,28 +282,30 @@ internal static class QuestCatalog
                 )
             ),
 
-            
-            // new(
-            //     Id: "eren76.DeliveryFarmer.EggsForAlex",
-            //     Title: "In need for some eggs",
-            //     Description: "Alex needs some eggs for his training.",
-            //     Objective: "Bring Alex one egg.",
-            //     Goal: new DeliverItem(
-            //         NpcName: NpcName.Alex.ToId(),
-            //         Reaction: "Thanks so so much farmer! Now I can finally attempt to work on my next piece!$h#$b#What was that? It's called a 'creative block'? Oh good to know...$s",
-            //         Count: 1,
-            //         ItemId: ItemId.WhiteEgg.ToId(),
-            //         Rewards: new QuestReward[]{new GetMoney(Amount: 3000)}
-            //     ),
-            //     Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.CoralGathering"),
-            //     Deadline: new QuestDeadline(
-            //         LastDay: new OnDate(Year: 1, Season: "spring", Day: 9),
-            //         Consequences: new QuestConsequence[]
-            //         {
-            //             new RemoveQuest(),
-            //         }
-            //     )
-            // ),
+
+            // Needing a brown egg is sadly a limitation and I don't want to patch this with harmony
+            // Assuming is quest arrives at 8th and the player immediately starts: building coop takes 3 days and the chicken takes 3 days to grow. We have from the 14th until the 21th which should be enough time 
+            new(
+                Id: "eren76.DeliveryFarmer.EggsForAlex",
+                Title: "In need for some eggs",
+                Description: "Alex needs some eggs for his training.",
+                Objective: "Bring Alex one brown egg.",
+                Goal: new DeliverItem(
+                    NpcName: NpcName.Alex.ToId(),
+                    Reaction: "Thanks, now I can finally work towards hitting my proteine as well!",
+                    Count: 1,
+                    ItemId: ItemId.BrownEgg.ToId(),
+                    Rewards: new QuestReward[]{new GetMoney(Amount: 50)}
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.EggsForAlex"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 21),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new LockOutOfSave(),
+                    }
+                )
+            ),
 
 
 
