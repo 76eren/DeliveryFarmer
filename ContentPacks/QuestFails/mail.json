@@ -12,5 +12,12 @@
     "Text": "Hi @,^^Remember when I sent you that mail about me craving quartz? Well, I don't need it anymore. I don't really crave it anymore, just pretend like you never received my mail alright.^^Abigail",
     "KeepValid": true,
     "Repeatable": false
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.MaruFailCauliflower",
+    "Title": "Sorry excuse for a delivery person",
+    "Text": "Hey @,^^I was chatting with Maru today and she mentioned that she had placed an order for some cauliflowers but that they were never delivered to her. Are you trying to get evicted?^I heard people actually start listening once it hits them in the pocket, so I have decided to fine you. Oh and the fine just so happens to be the sum of all your money, weird.^^Let me ask you farmer, can you imagine having no money AND being evicted? Because if you continue to be this way, you won't have to imagine anymore.^^Haley",
+    "KeepValid": true,
+    "Repeatable": false
   }
 ]

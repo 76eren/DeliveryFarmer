@@ -90,9 +90,9 @@ internal static class QuestCatalog
 
             new(
                 Id: "eren76.DeliveryFarmer.RobinSign",
-                Title: "A new sign for the shop",
-                Description: "Robin needs a new sign for the shop.",
-                Objective: "Bring Robin a new sign",
+                Title: "The best sign in town",
+                Description: "Robin needs wood for a new sign..",
+                Objective: "Bring Robin 35 wood",
                 Goal: new DeliverItem(NpcName: NpcName.Robin.ToId(), ItemId: ItemId.Wood.ToId(), Count:35, Reaction: "Oh thank you so much! I really needed this urgently!$h#$b#Tell you what, I'll throw you in some extra coin for the trouble",
                 Rewards: new QuestReward[]{new GetMoney(Amount: 200)}),
                 Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.RobinSign"),
@@ -130,7 +130,7 @@ internal static class QuestCatalog
                 Id: "eren76.DeliveryFarmer.ClintWantsOres",
                 Title: "Blacksmith's ores",
                 Description: "Clint needs some copper ores.",
-                Objective: "Bring clint 15x copper ores.",
+                Objective: "Bring Clint 15x copper ores.",
                 Goal: new DeliverItem(
                     NpcName: NpcName.Clint.ToId(),
                     Reaction: "Thanks for the ores!",
@@ -213,7 +213,7 @@ internal static class QuestCatalog
                 )
             ),
 
-            // So with all tasks going on I dont want the player to ignore the mines, so this will give them an extra incentive to go down there and not be surprised if I ask later for somehting in the mines.
+            // So with all tasks going on I dont want the player to ignore the mines, so this will give them an extra incentive to go down there and not be surprised if I ask later for something in the mines.
             // Quest starts on the 6th, so 2 weeks currently. Might need tweaking later...
             new(
                 Id: "eren76.DeliveryFarmer.BatResearch",
@@ -292,7 +292,7 @@ internal static class QuestCatalog
                 Objective: "Bring Alex one brown egg.",
                 Goal: new DeliverItem(
                     NpcName: NpcName.Alex.ToId(),
-                    Reaction: "Thanks, now I can finally work towards hitting my proteine as well!",
+                    Reaction: "Thanks, now I can finally work towards hitting my protein as well!",
                     Count: 1,
                     ItemId: ItemId.BrownEgg.ToId(),
                     Rewards: new QuestReward[]{new GetMoney(Amount: 50)}
@@ -306,6 +306,76 @@ internal static class QuestCatalog
                     }
                 )
             ),
+
+            new(
+                Id: "eren76.DeliveryFarmer.HerringForWilly",
+                Title: "Herring seems nice",
+                Description: "Willy needs some herrings for his fishing.",
+                Objective: "Bring Willy 3 herrings.",
+                Goal: new DeliverItem(
+                    NpcName: NpcName.Willy.ToId(),
+                    Reaction: "Am I smelling that correctly? You brought me herrings!$h#$b#Thanks for the delivery.",
+                    Count: 3,
+                    ItemId: ItemId.Herring.ToId(),
+                    Rewards: new QuestReward[]{new GetMoney(Amount: 150)}
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.HerringForWilly"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 12),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new RemoveQuest(),
+                    }
+                )
+            ),
+
+            new(
+                Id: "eren76.DeliveryFarmer.MaruWantsCauliflower",
+                Title: "Healthy body healthy mind",
+                Description: "Maru needs some cauliflower for her cooking.",
+                Objective: "Bring Maru 6 cauliflowers.",
+                Goal: new DeliverItem(
+                    NpcName: NpcName.Maru.ToId(),
+                    Reaction: "So to calculate the limit of the function f(x) = (x² - 4) divided by (x - 2) as x approaches 2...#$b#I might have to use L'Hôpital's rule here, but I think I can also factor the numerator and....#$b#Oh, how long have you been standing there? Cauliflowers? Thanks a bunch, I was really craving those!$h",
+                    Count: 6,
+                    ItemId: ItemId.Cauliflower.ToId(),
+                    Rewards: new QuestReward[]{new GetMoney(Amount: 1000)}
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.MaruWantsCauliflower"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 26),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new RemoveQuest(),
+                        new SendMail(MailId: "eren76.DeliveryFarmer.MaruFailCauliflower"),
+                        new Fine(Amount: 100000) // I have no logic for taking away all of the player's money but since there is no way for the player to have that much money it's fine. 
+                    }
+                )
+            ),
+
+            new(
+                Id: "eren76.DeliveryFarmer.PresentForHaleyFromAlex",
+                Title: "Present for a queen",
+                Description: "Alex wants to give Haley a present for her birthday.",
+                Objective: "Bring Alex 1 Amethyst.",
+                Goal: new DeliverItem(
+                    NpcName: NpcName.Alex.ToId(),
+                    Reaction: "Awesome! Thanks for the amethyst, I'm sure Haley will like this!$h",
+                    Count: 1,
+                    ItemId: ItemId.Amethyst.ToId(),
+                    Rewards: new QuestReward[]{new GetMoney(Amount: 80)}
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.PresentForHaleyFromAlex"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 14),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new LockOutOfSave(),
+                    }
+                )
+            ),
+
+
 
 
 

@@ -25,7 +25,7 @@
   {
     "Id": "eren76.DeliveryFarmer.PamIsHungry",
     "Title": "You are a farmer, right?",
-    "Text": "Hey kid,^^I heard from a certain blonde girl that you are doing deliveries. Bring me 6 parnsnips. I have very little patience so be quick about it, or else I will tell Haley you should probably head back to your 9-5 job.^^Pam",
+    "Text": "Hey kid,^^I heard from a certain blonde girl that you are doing deliveries. Bring me 6 parsnips. I have very little patience so be quick about it, or else I will tell Haley you should probably head back to your 9-5 job.^^Pam",
     "KeepValid": true,
     "Repeatable": false,
     "Date": "2 spring Y1",
@@ -36,7 +36,7 @@
   {
     "Id": "eren76.DeliveryFarmer.GusFish",
     "Title": "Need fishes for a dish",
-    "Text": "Hey @,^^I really need your help right now. I am trying to make a new dish for however I am in need of some Bullheads. Haley told me I could contact you for short nontice deliveries. Something about a delivery service? I am not completely up to date but please bring the fishes to me urgently. ^^Gus",
+    "Text": "Hey @,^^I really need your help right now. I am trying to make a new dish for however I am in need of some Bullheads. Haley told me I could contact you for short-notice deliveries. Something about a delivery service? I am not completely up to date but please bring the fishes to me urgently. ^^Gus",
     "KeepValid": true,
     "Repeatable": false,
     "Date": "3 spring Y1",
@@ -80,7 +80,7 @@
   {
     "Id": "eren76.DeliveryFarmer.AbigailWantsQuartz",
     "Title": "I am hungry",
-    "Text": "Hey @.^^Did you hear? The mines are open again! I would go in there myself but that would make my dad worry... ^The reason I am sending you this mail is because there is something in those mines that I really really crave, quarz. Would you be so kind to bring me some? I'll pay you 2000g for your efforts.^If you aren't up for this task I totally understand, you don't have to if it's too much trouble. I won't tell anybody.^^Abigail",
+    "Text": "Hey @.^^Did you hear? The mines are open again! I would go in there myself but that would make my dad worry... ^The reason I am sending you this mail is because there is something in those mines that I really really crave, quartz. Would you be so kind to bring me some? I'll pay you 2000g for your efforts.^If you aren't up for this task I totally understand, you don't have to if it's too much trouble. I won't tell anybody.^^Abigail",
     "KeepValid": true,
     "Repeatable": false,
     "Date": "5 spring Y1",
@@ -151,6 +151,39 @@
     "Repeatable": false,
     "Date": "8 spring Y1",
     "Days": [8],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.HerringForWilly",
+    "Title": "Herring seems nice",
+    "Text": "Hey @,^^How is that good old fishing pole treating ya? I have been having some very little luck with Herrings lately, and the mayor reminded me that these days you can outsource stuff like that. You kids have it real easy these days, except for you I suppose. Could you bring me some Herrings? ^^Willy",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "10 spring Y1",
+    "Days": [10],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.MaruWantsCauliflower",
+    "Title": "Cauliflowers for sale?",
+    "Text": "Hey @,^^All that science stuff I do is really taking a toll on me. The doctor keeps telling me I need to eat more vegetables. Could you bring me some cauliflowers?^^Maru",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "12 spring Y1",
+    "Days": [12],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.PresentForHaleyFromAlex",
+    "Title": "Present for Haley",
+    "Text": "Hey @,^^In 2 days it's Haley's birthday and I really want to give her a present, but I am too busy with my training. I want her to have an Amethyst, bring me one so I can gift it to her. Haley gets all scary if she doesn't get what she wants so if you fail I'll tell Haley I requested the Amethyst and you weren't able to bring me it. Then she will have to evict you! So be quick about it and maybe you'll have enough time to attend the egg hunt.^^Alex",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "12 spring Y1",
+    "Days": [12],
     "Seasons": ["spring"],
     "GameStateQuery": "YEAR 1 1"
   }
