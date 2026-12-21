@@ -179,11 +179,34 @@
   {
     "Id": "eren76.DeliveryFarmer.PresentForHaleyFromAlex",
     "Title": "Present for Haley",
-    "Text": "Hey @,^^In 2 days it's Haley's birthday and I really want to give her a present, but I am too busy with my training. I want her to have an Amethyst, bring me one so I can gift it to her. Haley gets all scary if she doesn't get what she wants so if you fail I'll tell Haley I requested the Amethyst and you weren't able to bring me it. Then she will have to evict you! So be quick about it and maybe you'll have enough time to attend the egg hunt.^^Alex",
+    "Text": "Hey @,^^In 2 days it's Haley's birthday and I want to give her a present, but I am too busy with my training. I want her to have an Amethyst, bring me one so I can gift it to her. Haley gets all scary if she doesn't get what she wants so if you fail I'll tell Haley I requested the Amethyst and you weren't able to deliver it to me. Then she will have to evict you! So be quick about it and maybe you'll have enough time to attend the egg hunt.^^Alex",
     "KeepValid": true,
     "Repeatable": false,
     "Date": "12 spring Y1",
     "Days": [12],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.WoodForRobin",
+    "Title": "Into the woods",
+    "Text": "Hey @,^^A client has asked me to build a new house for them, but I don't have enough materials. Please bring me 999 pieces of wood.^^Robin",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "14 spring Y1",
+    "Days": [14],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
+  },
+
+  {
+    "Id": "eren76.DeliveryFarmer.BarnForMarnie",
+    "Title": "Do you own a barn?",
+    "Text": "Hey @,^^Do you have a barn yet? My cows can't produce enough milk for everyone in town. Lewis and I were wondering if you could help out by producing some milk on your farm.^^I've set aside some money to help you build a barn. Come see me today so I can give it to you.^^P.S. One of my fences is broken, so please bring me 15 stone while you're at it.^^Marnie",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "19 spring Y1",
+    "Days": [19],
     "Seasons": ["spring"],
     "GameStateQuery": "YEAR 1 1"
   }

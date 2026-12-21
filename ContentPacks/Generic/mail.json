@@ -9,5 +9,16 @@
     "Days": [1],
     "Seasons": ["spring"],
     "GameStateQuery": "YEAR 1 1"
+  },
+  {
+    "Id": "eren76.DeliveryFarmer.FoodWarning",
+    "Title": "Warning!!",
+    "Text": "Hey @!^^I have recently been in contact with a client of mine and I will need your help to deliver some items to me. I will tell you the details about this later, however in the meantime I would suggest you start stocking up on food.^^Robin",
+    "KeepValid": true,
+    "Repeatable": false,
+    "Date": "15 spring Y1",
+    "Days": [15],
+    "Seasons": ["spring"],
+    "GameStateQuery": "YEAR 1 1"
   }
 ]

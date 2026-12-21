@@ -375,10 +375,51 @@ internal static class QuestCatalog
                 )
             ),
 
+            // Robin asks for 999 but takes only 600 so the farmer can keep wood for the barn.
+            new(
+                Id: "eren76.DeliveryFarmer.WoodForRobin",
+                Title: "Into the woods",
+                Description: "Robin needs some extra wood for her client's house.",
+                Objective: "Bring Robin 999 pieces of wood.",
+                Goal: new DeliverItem(
+                    NpcName: NpcName.Robin.ToId(),
+                    Reaction: "Thanks, @!$h#$b#I know I asked for 999 pieces of wood, but I found some more in the meantime. I only need 600 now.#$b#Keep the rest. I have a feeling you might need it soon!",
+                    Count: 600,
+                    ItemId: ItemId.Wood.ToId(),
+                    Rewards: new QuestReward[]{new GetMoney(2000)}
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.WoodForRobin"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 18),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new LockOutOfSave(),
+                    }
+                )
+            ),
 
-
-
-
+            // Another workaround
+            new(
+                Id: "eren76.DeliveryFarmer.BarnForMarnie",
+                Title: "More animal friends!",
+                Description: "Marnie wants to help you build a barn. She also needs 15 stone to repair a fence.",
+                Objective: "Bring Marnie 15 stone and speak to her about the barn.",
+                Goal: new DeliverItem(
+                    NpcName: NpcName.Marnie.ToId(),
+                    Reaction: "Thanks for the stone, @! Now I can finally fix that old fence.$h#$b#There's something else I wanted to talk to you about. My cows can't produce enough milk for the whole town.#$b#Lewis and I were hoping you could build a barn and help out.#$b#Here's 2,000g to get you started. The sooner you can get that barn built, the better!",
+                    Count: 15,
+                    ItemId: ItemId.Stone.ToId(),
+                    Rewards: new QuestReward[]{new GetMoney(2000)}
+                ),
+                Start: new AfterMailRead(MailId: "eren76.DeliveryFarmer.BarnForMarnie"),
+                Deadline: new QuestDeadline(
+                    LastDay: new OnDate(Year: 1, Season: "spring", Day: 19),
+                    Consequences: new QuestConsequence[]
+                    {
+                        new LockOutOfSave(),
+                    }
+                )
+            ),
 
         };
     }
